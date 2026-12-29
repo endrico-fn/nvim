@@ -10,6 +10,9 @@ require("config.options")
 require("config.lazy")
 require("config.keymaps")
 require("config.autocmds")
+if vim.g.neovide then
+  require("config.neovide")
+end
 
 -- Apply the existing custom theme after lazy.nvim so plugin highlight groups
 -- are auto-detected cleanly.

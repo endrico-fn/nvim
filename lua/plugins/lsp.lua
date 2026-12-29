@@ -15,6 +15,7 @@ return {
     opts = {
       ui = {
         border = "single",
+        backdrop = 100,
         icons = {
           package_installed = "✓",
           package_pending = "➜",

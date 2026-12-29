@@ -1,0 +1,50 @@
+-- Neovide GUI settings (matching Kitty font & padding)
+vim.o.guifont = "JetBrainsMono Nerd Font Mono:h9"
+vim.opt.linespace = 1
+
+vim.g.neovide_padding_top = 6
+vim.g.neovide_padding_bottom = 6
+vim.g.neovide_padding_right = 6
+vim.g.neovide_padding_left = 6
+
+-- Crisp, minimal visuals & responsive animations
+vim.g.neovide_scale_factor = 1.0
+vim.g.neovide_floating_shadow = false
+vim.g.neovide_floating_corner_radius = 0.0
+vim.g.neovide_hide_mouse_when_typing = true
+vim.g.neovide_confirm_quit = true
+vim.g.neovide_scroll_animation_length = 0.15
+vim.g.neovide_cursor_animation_length = 0.06
+vim.g.neovide_cursor_trail_size = 0.2
+vim.g.neovide_cursor_animate_in_insert_mode = false
+vim.g.neovide_cursor_animate_command_line = false
+
+local map = vim.keymap.set
+
+local function change_scale_factor(delta)
+  vim.g.neovide_scale_factor = math.max(0.5, (vim.g.neovide_scale_factor or 1.0) + delta)
+end
+
+-- Zoom & fullscreen
+map("n", "<C-=>", function()
+  change_scale_factor(0.1)
+end, { desc = "Neovide zoom in" })
+map("n", "<C-+>", function()
+  change_scale_factor(0.1)
+end, { desc = "Neovide zoom in" })
+map("n", "<C-->", function()
+  change_scale_factor(-0.1)
+end, { desc = "Neovide zoom out" })
+map("n", "<C-0>", function()
+  vim.g.neovide_scale_factor = 1.0
+end, { desc = "Neovide reset zoom" })
+map("n", "<F11>", function()
+  vim.g.neovide_fullscreen = not vim.g.neovide_fullscreen
+end, { desc = "Neovide toggle fullscreen" })
+
+-- Standard GUI clipboard shortcuts
+map("x", "<C-S-c>", '"+y', { desc = "Copy to clipboard" })
+map("n", "<C-S-v>", '"+p', { desc = "Paste from clipboard" })
+map("i", "<C-S-v>", "<C-r>+", { desc = "Paste from clipboard" })
+map("c", "<C-S-v>", "<C-r>+", { desc = "Paste from clipboard" })
+map("t", "<C-S-v>", '<C-\\><C-n>"+pi', { desc = "Paste from clipboard" })

@@ -117,6 +117,8 @@ function M.get(c, opts)
 
         FloatBorder = { fg = c.bg_search, bg = c.bg_float },
         FloatTitle = { fg = c.accent_blue, bg = c.bg_float, bold = true },
+        MasonNormal = { link = "NormalFloat" },
+        MasonBackdrop = { bg = c.none },
         LspReferenceText = { bg = c.dim_highlight },
         LspReferenceRead = { bg = c.dim_highlight },
         LspReferenceWrite = { bg = c.dim_highlight },

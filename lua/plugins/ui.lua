@@ -36,8 +36,6 @@ return {
         sections = {
           { section = "header" },
           { section = "keys", gap = 1, padding = 1 },
-          { section = "recent_files", limit = 5, padding = 1 },
-          { section = "projects", limit = 4, padding = 1 },
           { section = "startup" },
         },
       },
