@@ -61,9 +61,9 @@ return {
         "yamlls",
         "jsonls",
       },
-      -- Exclude rust_analyzer because rustaceanvim manages it directly.
+      -- Exclude rust_analyzer (managed by rustaceanvim) and stylua (formatting handled by conform).
       automatic_enable = {
-        exclude = { "rust_analyzer" },
+        exclude = { "rust_analyzer", "stylua" },
       },
     },
   },

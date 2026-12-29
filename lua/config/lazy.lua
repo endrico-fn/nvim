@@ -43,6 +43,9 @@ require("lazy").setup({
     border = "single",
     backdrop = 100,
   },
+  rocks = {
+    enabled = false,
+  },
   performance = {
     rtp = {
       disabled_plugins = {

@@ -35,9 +35,9 @@ return {
       "Pipfile",
       ".git",
     })
-    if root then
-      on_dir(root)
-    end
+    local bufname = vim.api.nvim_buf_get_name(bufnr)
+    local fallback = bufname ~= "" and vim.fs.dirname(bufname) or vim.fn.getcwd()
+    on_dir(root or fallback)
   end,
   settings = {
     basedpyright = {
