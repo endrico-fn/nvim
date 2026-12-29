@@ -1,0 +1,128 @@
+return {
+  {
+    "b0o/SchemaStore.nvim",
+    lazy = true,
+    version = false,
+  },
+
+  {
+    "mason-org/mason.nvim",
+    cmd = "Mason",
+    build = ":MasonUpdate",
+    keys = {
+      { "<leader>cm", "<cmd>Mason<cr>", desc = "Mason package manager" },
+    },
+    opts = {
+      ui = {
+        border = "single",
+        icons = {
+          package_installed = "✓",
+          package_pending = "➜",
+          package_uninstalled = "✗",
+        },
+      },
+    },
+  },
+
+  {
+    "mason-org/mason-lspconfig.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    dependencies = {
+      "mason-org/mason.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    opts = {
+      ensure_installed = {
+        "lua_ls",
+        "clangd",
+        "gopls",
+        "basedpyright",
+        "ty",
+        "ruff",
+        "vtsls",
+        "biome",
+        "oxlint",
+        "emmet_language_server",
+        "svelte",
+        "astro",
+        "tailwindcss",
+        "html",
+        "cssls",
+        "eslint",
+        "bashls",
+        "dockerls",
+        "docker_compose_language_service",
+        "sqls",
+        "prismals",
+        "graphql",
+        "marksman",
+        "tombi",
+        "yamlls",
+        "jsonls",
+      },
+      -- Exclude rust_analyzer because rustaceanvim manages it directly.
+      automatic_enable = {
+        exclude = { "rust_analyzer" },
+      },
+    },
+  },
+
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    event = "VeryLazy",
+    dependencies = { "mason-org/mason.nvim" },
+    opts = {
+      ensure_installed = {
+        "prettierd",
+        "oxfmt",
+        "stylua",
+        "selene",
+        "clang-format",
+        "shfmt",
+        "shellcheck",
+        "yamllint",
+        "hadolint",
+        "sqlfluff",
+        "debugpy",
+        "codelldb",
+        "js-debug-adapter",
+        "goimports",
+        "gofumpt",
+        "golangci-lint",
+        "delve",
+      },
+      start_delay = 3000,
+    },
+    config = function(_, opts)
+      local mti = require("mason-tool-installer")
+      mti.setup(opts)
+      -- Trigger manually because `VimEnter` has already fired when VeryLazy runs.
+      mti.run_on_start()
+    end,
+  },
+
+  {
+    "neovim/nvim-lspconfig",
+    event = { "BufReadPre", "BufNewFile" },
+    config = function()
+      local capabilities = {
+        workspace = {
+          fileOperations = {
+            didRename = true,
+            willRename = true,
+          },
+        },
+      }
+      local ok, blink = pcall(require, "blink.cmp")
+      if ok then
+        capabilities = blink.get_lsp_capabilities(capabilities)
+      end
+
+      -- Native Neovim 0.11+ / 0.12+ global LSP config.
+      -- Server-specific overrides live in ~/.config/nvim/lsp/<server>.lua.
+      vim.lsp.config("*", {
+        capabilities = capabilities,
+      })
+    end,
+  },
+}

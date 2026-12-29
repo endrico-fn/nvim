@@ -1,0 +1,22 @@
+---@class Palette
+return {
+    bg = "#161616",
+    bg_dark = "#101010",
+    bg_highlight = "#222222",
+    bg_popup = "#1c1c1c",
+    fold_bg = "#1e1e1e",
+    fg = "#e0e0e0",
+    fg_dark = "#a8a8a8",
+    comment = "#6c7075",
+    line_number = "#8a8a8a",
+    blue = "#33B1FF",
+    accent_blue = "#78A9FF",
+    cyan = "#56b88d",
+    green = "#25be6a",
+    red = "#f03365",
+    pink = "#a88ad7",
+    violet = "#a57ae7",
+    yellow = "#e0d434",
+    orange = "#b68c3f",
+    yellow_orange = "#e3b345",
+}
