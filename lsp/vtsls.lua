@@ -54,7 +54,7 @@ return {
       client:exec_cmd({
         title = "Organize imports",
         command = "typescript.organizeImports",
-        arguments = { vim.uri_from_bufnr(bufnr) },
+        arguments = { vim.uri.from_buf(bufnr) },
       }, { bufnr = bufnr })
     end, "Organize imports")
 
@@ -62,7 +62,7 @@ return {
       client:exec_cmd({
         title = "Remove unused imports",
         command = "typescript.removeUnusedImports",
-        arguments = { vim.uri_from_bufnr(bufnr) },
+        arguments = { vim.uri.from_buf(bufnr) },
       }, { bufnr = bufnr })
     end, "Remove unused imports")
   end,

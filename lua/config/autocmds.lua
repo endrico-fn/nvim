@@ -2,12 +2,11 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("nvim_cfg_" .. name, { clear = true })
 end
 
--- Highlight yanked / put text (Neovim 0.13 API: vim.hl.hl_op)
-local hl_op = vim.hl.hl_op or vim.hl.on_yank
+-- Highlight yanked / put text (Neovim 0.13 API)
 vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
   group = augroup("highlight_op"),
   callback = function()
-    hl_op({ timeout = 150 })
+    vim.hl.hl_op({ timeout = 150 })
   end,
 })
 
@@ -56,7 +55,7 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.bo[event.buf].buflisted = false
     vim.schedule(function()
       vim.keymap.set("n", "q", function()
-        pcall(vim.cmd, "close")
+        pcall(vim.api.nvim_win_close, 0, false)
         pcall(vim.api.nvim_buf_delete, event.buf, { force = true })
       end, { buffer = event.buf, silent = true, desc = "Quit buffer" })
     end)
