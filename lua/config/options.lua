@@ -81,18 +81,15 @@ vim.filetype.add({
   },
 })
 
--- Diagnostics (sharp single border + nerd font signs)
+-- Diagnostics (sharp single border inherited from winborder + nerd font signs)
 vim.diagnostic.config({
   severity_sort = true,
-  underline = true,
-  update_in_insert = false,
   virtual_text = {
     spacing = 2,
     source = "if_many",
     prefix = "●",
   },
   float = {
-    border = "single",
     source = "if_many",
   },
   signs = {

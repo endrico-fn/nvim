@@ -102,29 +102,44 @@ return {
     config = function()
       local lint = require("lint")
       -- Python is linted by ruff LSP, JS/TS/React/Svelte/Astro by eslint/biome/oxlint LSP,
-      -- and Rust by rust-analyzer (clippy) to avoid duplicate diagnostics.
+      -- Rust by rust-analyzer (clippy), and sh/bash by bashls (shellcheck) to avoid duplicates.
       lint.linters_by_ft = {
         go = { "golangcilint" },
         lua = { "selene" },
         dockerfile = { "hadolint" },
         sql = { "sqlfluff" },
-        sh = { "shellcheck" },
-        bash = { "shellcheck" },
-        yaml = { "yamllint" },
+        yaml = { "yamllint", "actionlint" },
       }
 
-      -- Only run linters that require project config files when that config exists,
-      -- preventing false positives (e.g. ANSI SQL dialect or missing selene stdlib).
+      local function is_workflow_file(bufnr)
+        local parent = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+        return vim.endswith(parent, "/.github/workflows")
+          or vim.endswith(parent, "/.forgejo/workflows")
+          or vim.endswith(parent, "/.gitea/workflows")
+      end
+
+      -- Only run linters when their condition matches: either a project config marker exists
+      -- (avoiding false positives) or a predicate function returns true.
       local conditional_linters = {
         sqlfluff = { ".sqlfluff" },
         selene = { "selene.toml" },
+        actionlint = is_workflow_file,
+        yamllint = function(bufnr)
+          return not is_workflow_file(bufnr)
+            or vim.fs.root(bufnr, { ".yamllint", ".yamllint.yml", ".yamllint.yaml" }) ~= nil
+        end,
       }
 
       local function safe_try_lint()
-        local names = lint._resolve_linter_by_ft(vim.bo.filetype)
+        local bufnr = vim.api.nvim_get_current_buf()
+        local names = lint._resolve_linter_by_ft(vim.bo[bufnr].filetype)
         names = vim.tbl_filter(function(name)
-          local markers = conditional_linters[name]
-          if markers and not vim.fs.root(0, markers) then
+          local rule = conditional_linters[name]
+          if type(rule) == "function" then
+            if not rule(bufnr) then
+              return false
+            end
+          elseif type(rule) == "table" and not vim.fs.root(bufnr, rule) then
             return false
           end
           local linter = lint.linters[name]

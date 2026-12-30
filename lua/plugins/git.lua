@@ -67,6 +67,15 @@ return {
   {
     "esmuellert/codediff.nvim",
     cmd = "CodeDiff",
+    opts = {
+      explorer = {
+        view_mode = "tree",
+        auto_open_on_cursor = true,
+        line_stats = {
+          enabled = true,
+        },
+      },
+    },
     keys = {
       { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Diff workspace (CodeDiff)" },
       { "<leader>gH", "<cmd>CodeDiff history %<cr>", desc = "File history (CodeDiff)" },

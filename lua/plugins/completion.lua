@@ -15,6 +15,27 @@ return {
         menu = {
           draw = {
             treesitter = { "lsp" },
+            columns = { { "kind_icon" }, { "label", "label_description", gap = 1 }, { "kind" } },
+            components = {
+              kind_icon = {
+                text = function(ctx)
+                  local ok, mini_icons = pcall(require, "mini.icons")
+                  if not ok then
+                    return ctx.kind_icon .. ctx.icon_gap
+                  end
+                  if ctx.source_name == "Path" and ctx.item and ctx.item.data and ctx.item.data.type then
+                    local t = ctx.item.data.type
+                    local unknown = vim.tbl_contains({ "link", "socket", "fifo", "char", "block", "unknown" }, t)
+                    local icon = mini_icons.get(unknown and "os" or t, unknown and "" or ctx.label)
+                    if icon then
+                      return icon .. ctx.icon_gap
+                    end
+                  end
+                  local icon = mini_icons.get("lsp", ctx.kind)
+                  return (icon or ctx.kind_icon) .. ctx.icon_gap
+                end,
+              },
+            },
           },
         },
         documentation = {
@@ -24,6 +45,9 @@ return {
       },
       signature = {
         enabled = true,
+        window = {
+          show_documentation = true,
+        },
       },
       cmdline = {
         keymap = {

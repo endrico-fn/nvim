@@ -61,6 +61,12 @@ map("n", "<leader>l", "<cmd>Lazy<cr>", { desc = "Lazy plugin manager" })
 
 -- Diagnostics, LSP health & native UI toggles
 map("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line diagnostics" })
+map("n", "]e", function()
+  vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Next error" })
+map("n", "[e", function()
+  vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Prev error" })
 map("n", "<leader>cL", "<cmd>checkhealth vim.lsp<cr>", { desc = "LSP health" })
 map("n", "<leader>uu", function()
   pcall(vim.cmd.packadd, "nvim.undotree")

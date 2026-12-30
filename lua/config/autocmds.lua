@@ -20,6 +20,28 @@ vim.api.nvim_create_autocmd("VimResized", {
   end,
 })
 
+-- Highlight cursorline only in the active normal (non-floating) split
+local cursorline_group = augroup("cursorline")
+local function is_normal_split(buf)
+  return vim.bo[buf].buftype == "" and vim.api.nvim_win_get_config(0).relative == ""
+end
+vim.api.nvim_create_autocmd({ "WinEnter", "BufWinEnter" }, {
+  group = cursorline_group,
+  callback = function(event)
+    if is_normal_split(event.buf) then
+      vim.wo.cursorline = true
+    end
+  end,
+})
+vim.api.nvim_create_autocmd("WinLeave", {
+  group = cursorline_group,
+  callback = function(event)
+    if is_normal_split(event.buf) then
+      vim.wo.cursorline = false
+    end
+  end,
+})
+
 -- Restore last cursor position when reopening a buffer
 vim.api.nvim_create_autocmd("BufReadPost", {
   group = augroup("last_loc"),
