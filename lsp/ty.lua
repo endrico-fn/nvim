@@ -10,7 +10,7 @@ local function find_ty_root(bufnr)
     if f then
       local content = f:read("*a")
       f:close()
-      if content:match("%[tool%.ty%]") then
+      if content:match("%[tool%.ty[%.%]]") then
         return pyproject_root
       end
     end
