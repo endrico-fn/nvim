@@ -27,14 +27,14 @@ vim.g.neovide_progress_bar_enabled = true
 vim.g.neovide_progress_bar_height = 3.0
 
 -- Cursor animation & wireframe VFX
-vim.g.neovide_cursor_animation_length = 0.08
+vim.g.neovide_cursor_animation_length = 0.15
 vim.g.neovide_cursor_short_animation_length = 0.04
-vim.g.neovide_cursor_trail_size = 0.8
+vim.g.neovide_cursor_trail_size = 1.0
 vim.g.neovide_cursor_animate_in_insert_mode = false
 vim.g.neovide_cursor_animate_command_line = false
 vim.g.neovide_cursor_vfx_mode = "wireframe"
 vim.g.neovide_cursor_vfx_opacity = 200.0
-vim.g.neovide_cursor_vfx_particle_highlight_lifetime = 0.25
+vim.g.neovide_cursor_vfx_particle_highlight_lifetime = 0.4
 
 local map = vim.keymap.set
 
