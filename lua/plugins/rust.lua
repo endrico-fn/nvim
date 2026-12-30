@@ -20,11 +20,6 @@ return {
         end
 
         return {
-          tools = {
-            float_win_config = {
-              border = "single",
-            },
-          },
           server = {
             on_attach = function(_, bufnr)
               local function map(mode, lhs, rhs, desc)
@@ -117,9 +112,6 @@ return {
         actions = true,
         completion = true,
         hover = true,
-      },
-      popup = {
-        border = "single",
       },
     },
     config = function(_, opts)

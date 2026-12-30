@@ -77,15 +77,16 @@ vim.api.nvim_create_autocmd("FileType", {
     "checkhealth",
     "dap-float",
     "help",
-    "lspinfo",
     "man",
-    "notify",
     "qf",
     "startuptime",
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false
     vim.schedule(function()
+      if not vim.api.nvim_buf_is_valid(event.buf) then
+        return
+      end
       vim.keymap.set("n", "q", function()
         pcall(vim.api.nvim_win_close, 0, false)
         pcall(vim.api.nvim_buf_delete, event.buf, { force = true })
@@ -124,23 +125,6 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end
     local file = vim.uv.fs_realpath(event.match) or event.match
     vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
-  end,
-})
-
--- LSP progress spinner notifications (integrates with snacks.notifier)
-vim.api.nvim_create_autocmd("LspProgress", {
-  group = augroup("lsp_progress"),
-  ---@param ev {data: {client_id: integer, params: lsp.ProgressParams}}
-  callback = function(ev)
-    local spinner = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
-    vim.notify(vim.lsp.status(), vim.log.levels.INFO, {
-      id = "lsp_progress",
-      title = "LSP Progress",
-      opts = function(notif)
-        notif.icon = ev.data.params.value.kind == "end" and " "
-          or spinner[math.floor(vim.uv.hrtime() / (1e6 * 80)) % #spinner + 1]
-      end,
-    })
   end,
 })
 
@@ -224,12 +208,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
       pcall(vim.lsp.codelens.enable, true, { bufnr = bufnr })
     end
 
-    -- Fallback to native LSP folding & highlighted foldtext when Treesitter is inactive
+    -- Fallback to native LSP folding when Treesitter is inactive (keeps utils.fold.foldtext)
     if not vim.treesitter.highlighter.active[bufnr] and client:supports_method("textDocument/foldingRange") then
       vim.api.nvim_buf_call(bufnr, function()
         vim.wo[0][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
         vim.wo[0][0].foldmethod = "expr"
-        vim.wo[0][0].foldtext = "v:lua.vim.lsp.foldtext()"
       end)
     end
   end,

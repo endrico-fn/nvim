@@ -189,7 +189,7 @@ return {
         "<leader>hh",
         function()
           local harpoon = require("harpoon")
-          harpoon.ui:toggle_quick_menu(harpoon:list(), { border = "single" })
+          harpoon.ui:toggle_quick_menu(harpoon:list())
         end,
         desc = "Quick menu",
       },
@@ -267,9 +267,6 @@ return {
     cmd = "Trouble",
     opts = {
       focus = true,
-      win = {
-        border = "single",
-      },
     },
     keys = {
       { "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (workspace)" },

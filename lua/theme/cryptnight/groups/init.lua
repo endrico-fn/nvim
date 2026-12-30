@@ -5,13 +5,11 @@ local M = {}
 
 M.plugins = {
     ["blink.cmp"] = "blink",
-    ["codediff.nvim"] = "codediff",
     ["crates.nvim"] = "crates",
     ["dropbar.nvim"] = "dropbar",
     ["flash.nvim"] = "flash",
     ["gitsigns.nvim"] = "gitsigns",
     ["grug-far.nvim"] = "grug-far",
-    ["harpoon"] = "harpoon",
     ["lazy.nvim"] = "lazy",
     ["mini.icons"] = "mini",
     ["neotest"] = "neotest",
@@ -67,9 +65,19 @@ function M.setup(colors, opts)
     local cache_key = opts.style
     local cache = opts.cache and Util.cache.read(cache_key)
 
+    local groups_dir = vim.fn.stdpath("config") .. "/lua/theme/cryptnight/groups"
+    local groups_mtime = 0
+    for _, name in ipairs(names) do
+        local stat = vim.uv.fs_stat(groups_dir .. "/" .. name .. ".lua")
+        if stat and stat.mtime and stat.mtime.sec > groups_mtime then
+            groups_mtime = stat.mtime.sec
+        end
+    end
+
     local inputs = {
         colors = colors,
         plugins = names,
+        groups_mtime = groups_mtime,
         version = Config.version,
         opts = {
             transparent = opts.transparent,

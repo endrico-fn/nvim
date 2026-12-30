@@ -9,10 +9,6 @@ return {
           names = { enable = false },
           tailwind = {
             enable = true,
-            lsp = {
-              enable = false,
-              disable_document_color = false,
-            },
           },
         },
         display = {

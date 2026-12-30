@@ -16,7 +16,6 @@ return {
             default_section = "scopes",
             controls = {
               enabled = true,
-              position = "right",
             },
           },
         },
@@ -84,7 +83,7 @@ return {
       {
         "<leader>de",
         function()
-          require("dap.ui.widgets").hover(nil, { border = "single" })
+          require("dap.ui.widgets").hover()
         end,
         mode = { "n", "x" },
         desc = "Evaluate expression",

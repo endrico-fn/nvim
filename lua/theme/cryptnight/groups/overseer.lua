@@ -8,8 +8,6 @@ function M.get(c, _)
         OverseerCANCELED = { fg = c.yellow_orange },
         OverseerFAILURE = { fg = c.error },
         OverseerTask = { fg = c.accent_blue },
-        OverseerTaskBorder = { link = "FloatBorder" },
-        OverseerOutput = { link = "Normal" },
     }
 end
 

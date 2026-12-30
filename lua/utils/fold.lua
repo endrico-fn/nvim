@@ -56,7 +56,6 @@ function M.peek_fold()
     width = width,
     height = height,
     style = "minimal",
-    border = "single",
     title = (" Lines %d-%d "):format(fold_start, fold_end),
     title_pos = "left",
   })

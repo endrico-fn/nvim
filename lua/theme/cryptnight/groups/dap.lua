@@ -2,8 +2,6 @@ local M = {}
 
 function M.get(c, _)
     return {
-        DapStoppedLine = { bg = c.bg_highlight },
-
         NvimDapViewMissingData = { fg = c.error },
         NvimDapViewFileName = { fg = c.accent_blue },
         NvimDapViewLineNumber = { fg = c.line_number },
@@ -20,6 +18,7 @@ function M.get(c, _)
 
         NvimDapViewTab = { fg = c.fg_dark, bg = c.bg_dark },
         NvimDapViewTabSelected = { fg = c.fg, bg = c.bg, bold = true },
+        NvimDapViewTabSelectedSeparator = { link = "NvimDapViewTabSelected" },
         NvimDapViewTabFill = { bg = c.bg_dark },
 
         NvimDapViewControlPlay = { fg = c.light_green },

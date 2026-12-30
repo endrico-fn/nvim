@@ -16,7 +16,7 @@ return {
       return {
         bar = {
           enable = function(buf, win, info)
-            if vim.bo[buf].buftype == "terminal" then
+            if vim.bo[buf].buftype ~= "" then
               return false
             end
             return default_enable(buf, win, info)

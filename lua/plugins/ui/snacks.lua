@@ -7,38 +7,7 @@ return {
     opts = {
       bigfile = { enabled = true },
       bufdelete = { enabled = true },
-      dashboard = {
-        enabled = true,
-        preset = {
-          header = [[
-███╗   ██╗ ███████╗  ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗
-████╗  ██║ ██╔════╝ ██╔═══██╗ ██║   ██║ ██║ ████╗ ████║
-██╔██╗ ██║ █████╗   ██║   ██║ ██║   ██║ ██║ ██╔████╔██║
-██║╚██╗██║ ██╔══╝   ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║
-██║ ╚████║ ███████╗ ╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║
-╚═╝  ╚═══╝ ╚══════╝  ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝]],
-          keys = {
-            { icon = " ", key = "f", desc = "Find File", action = ":lua Snacks.dashboard.pick('files')" },
-            { icon = " ", key = "n", desc = "New File", action = ":ene | startinsert" },
-            { icon = " ", key = "g", desc = "Find Text", action = ":lua Snacks.dashboard.pick('live_grep')" },
-            { icon = " ", key = "r", desc = "Recent Files", action = ":lua Snacks.dashboard.pick('oldfiles')" },
-            {
-              icon = " ",
-              key = "c",
-              desc = "Config",
-              action = ":lua Snacks.dashboard.pick('files', {cwd = vim.fn.stdpath('config')})",
-            },
-            { icon = " ", key = "s", desc = "Restore Session", section = "session" },
-            { icon = "󰒲 ", key = "l", desc = "Lazy", action = ":Lazy", enabled = package.loaded.lazy ~= nil },
-            { icon = " ", key = "q", desc = "Quit", action = ":qa" },
-          },
-        },
-        sections = {
-          { section = "header" },
-          { section = "keys", gap = 1, padding = 1 },
-          { section = "startup" },
-        },
-      },
+      dashboard = { enabled = true },
       dim = { enabled = true },
       explorer = { enabled = true },
       gh = { enabled = true },
@@ -51,25 +20,20 @@ return {
       },
       input = { enabled = true },
       lazygit = { enabled = true },
-      notifier = {
-        enabled = true,
-        style = "compact",
-      },
+      notifier = { enabled = true },
       picker = {
         enabled = true,
         prompt = "   ",
         layouts = {
           default = {
             layout = {
-              backdrop = false,
-              border = "none",
               box = "horizontal",
               width = 0.88,
               min_width = 110,
               height = 0.84,
               {
                 box = "vertical",
-                border = "single",
+                border = true,
                 title = " {title} {live} {flags} ",
                 title_pos = "left",
                 { win = "input", height = 1, border = "bottom" },
@@ -79,7 +43,7 @@ return {
                 win = "preview",
                 title = " {preview} ",
                 title_pos = "left",
-                border = "single",
+                border = true,
                 width = 0.52,
               },
             },
@@ -160,9 +124,9 @@ return {
       zen = { enabled = true },
       styles = {
         float = { backdrop = false },
-        lazygit = { backdrop = false, border = "single" },
-        terminal = { backdrop = false, border = "single" },
-        blame_line = { backdrop = false, border = "single" },
+        terminal = { border = true },
+        notification = { wo = { winblend = 0 } },
+        scratch = { wo = { winhighlight = "" } },
       },
     },
     keys = {
