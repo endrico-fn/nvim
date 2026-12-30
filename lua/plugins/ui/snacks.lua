@@ -43,6 +43,7 @@ return {
       explorer = { enabled = true },
       gh = { enabled = true },
       gitbrowse = { enabled = true },
+      image = { enabled = vim.env.KITTY_WINDOW_ID ~= nil },
       indent = {
         enabled = true,
         animate = { enabled = false },

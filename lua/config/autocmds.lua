@@ -20,6 +20,16 @@ vim.api.nvim_create_autocmd("VimResized", {
   end,
 })
 
+-- Reload buffers changed externally when regaining focus or leaving terminal
+vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
+  group = augroup("checktime"),
+  callback = function()
+    if vim.bo.buftype ~= "nofile" then
+      vim.cmd.checktime()
+    end
+  end,
+})
+
 -- Highlight cursorline only in the active normal (non-floating) split
 local cursorline_group = augroup("cursorline")
 local function is_normal_split(buf)
