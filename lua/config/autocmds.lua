@@ -188,19 +188,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
     end
 
-    -- Enable / refresh LSP CodeLens when supported (run with native `grx`)
+    -- Enable LSP CodeLens when supported (run with native `grx`)
     if client:supports_method("textDocument/codeLens") then
-      if vim.lsp.codelens and vim.lsp.codelens.enable then
-        pcall(vim.lsp.codelens.enable, true, { bufnr = bufnr })
-      else
-        vim.api.nvim_create_autocmd({ "BufEnter", "CursorHold", "InsertLeave" }, {
-          group = augroup("codelens_" .. bufnr),
-          buffer = bufnr,
-          callback = function()
-            pcall(vim.lsp.codelens.refresh, { bufnr = bufnr })
-          end,
-        })
-      end
+      pcall(vim.lsp.codelens.enable, true, { bufnr = bufnr })
     end
 
     -- Fallback to native LSP folding & highlighted foldtext when Treesitter is inactive

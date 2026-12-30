@@ -12,26 +12,12 @@ map("n", "<Esc>", function()
   vim.cmd("noh")
 end, { desc = "Clear search and multicursors" })
 
--- Better window navigation
-map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
-map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
-map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
-map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
-
--- Resize windows with Ctrl+Arrow
-map("n", "<C-Up>", "<cmd>resize +2<cr>", { desc = "Increase window height" })
-map("n", "<C-Down>", "<cmd>resize -2<cr>", { desc = "Decrease window height" })
-map("n", "<C-Left>", "<cmd>vertical resize -2<cr>", { desc = "Decrease window width" })
-map("n", "<C-Right>", "<cmd>vertical resize +2<cr>", { desc = "Increase window width" })
-
--- Window splits & management
+-- Window splits & management (navigation & resize handled by smart-splits.nvim)
 map("n", "<leader>ww", "<C-W>w", { desc = "Cycle window" })
 map("n", "<leader>wd", "<C-W>c", { desc = "Close window" })
-map("n", "<leader>ws", "<C-W>s", { desc = "Split below" })
-map("n", "<leader>wv", "<C-W>v", { desc = "Split right" })
+map("n", "<leader>ws", "<C-W>s", { desc = "Split horizontal" })
+map("n", "<leader>wv", "<C-W>v", { desc = "Split vertical" })
 map("n", "<leader>w=", "<C-W>=", { desc = "Equalize windows" })
-map("n", "<leader>-", "<C-W>s", { desc = "Split below" })
-map("n", "<leader>|", "<C-W>v", { desc = "Split right" })
 
 -- Buffer navigation & cleanup ([b/]b and [q/]q are native since Neovim 0.11)
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
@@ -95,9 +81,5 @@ map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up centered" })
 map("n", "n", "'Nn'[v:searchforward].'zv'", { expr = true, desc = "Next search result" })
 map("n", "N", "'nN'[v:searchforward].'zv'", { expr = true, desc = "Prev search result" })
 
--- Better terminal escape & window navigation
+-- Better terminal escape
 map("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-map("t", "<C-h>", "<C-\\><C-n><C-w>h", { desc = "Go to left window" })
-map("t", "<C-j>", "<C-\\><C-n><C-w>j", { desc = "Go to lower window" })
-map("t", "<C-k>", "<C-\\><C-n><C-w>k", { desc = "Go to upper window" })
-map("t", "<C-l>", "<C-\\><C-n><C-w>l", { desc = "Go to right window" })

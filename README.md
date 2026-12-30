@@ -25,7 +25,7 @@ Target bahasa & stack utama: **Rust / Tauri**, **Go**, **C / C++**, **Python**, 
 ## Isi Utama
 
 - **Plugin Manager:** `lazy.nvim` dengan `defaults.lazy = true` supaya startup tetap ringan.
-- **UI & Navigasi:** `snacks.nvim` (dashboard bersih, picker transparan, explorer float & sidebar, notifier, terminal float & split, zen/zoom, git & GitHub), `lualine.nvim` tema datar, `dropbar.nvim`, `which-key.nvim`, `flash.nvim`, `harpoon` (`harpoon2`).
+- **UI & Navigasi:** `snacks.nvim` (dashboard bersih, picker transparan, explorer float & sidebar, notifier, terminal float & split, zen/zoom, git & GitHub), `lualine.nvim` tema datar, `dropbar.nvim`, `which-key.nvim`, `smart-splits.nvim` (seamless Kitty ↔ Neovim), `flash.nvim`, `harpoon` (`harpoon2`).
 - **Syntax & Editing:** `nvim-treesitter` (`main` branch, auto-install on-demand saat buka file), `nvim-treesitter-textobjects`, `mini.ai` / `mini.pairs` / `mini.surround` (`gs*`), `treesj`, `dial.nvim`, `guess-indent.nvim`, `grug-far.nvim`, `inc-rename.nvim`.
 - **Completion & Snippets:** `blink.cmp` (termasuk cmdline autocomplete & sumber SQL `dadbod`) + `friendly-snippets` + `lazydev.nvim`.
 - **LSP, Format & Lint:** API native `vim.lsp.config` (didaftarkan eksplisit agar override lokal selalu menang), `mason.nvim` + `mason-lspconfig` + `mason-tool-installer`, `conform.nvim` (`biome-check` & `prettierd` dipisah per filetype, `timeout_ms = 3000`), `nvim-lint`, `rustaceanvim` (`targetDir = true`) & `crates.nvim`, `render-markdown.nvim`.
@@ -65,9 +65,9 @@ Saat pertama kali dibuka, `lazy.nvim` dan Mason akan otomatis memasang plugin se
 | `<leader>,` | Switch buffer (smart jump) |
 | `<leader>e` / `<leader>E` | File explorer float (dengan preview) / sidebar |
 | `G` *(di explorer)* | Buka file atau folder terpilih di GitHub |
-| `<leader>-` / `<leader>ws` | Split horizontal (bawah) |
-| `<leader>\|` / `<leader>wv` | Split vertikal (kanan) |
-| `<leader>wt` / `<leader>wT` | Terminal float / terminal split bawah |
+| `<leader>ws` / `<leader>wv` | Split horizontal (bawah) / vertikal (kanan) |
+| `<C-h/j/k/l>` / `<C-Arrows>` | Pindah & resize panel (seamless Neovim ↔ Kitty) |
+| `<leader>wt` / `<leader>wT` / `<leader>wV` | Terminal float / split bawah / split kanan |
 | `<leader>wm` | Zoom / unzoom window |
 | `<leader>ca` / `<leader>cr` | Code action / rename symbol (live preview) |
 | `<leader>cf` / `<leader>cF` | Format buffer / toggle format on save |

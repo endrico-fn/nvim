@@ -8,32 +8,114 @@ return {
         border = "single",
       },
       spec = {
-        { "<leader>b", group = "Buffer" },
-        { "<leader>c", group = "Code", mode = { "n", "x" } },
-        { "<leader>d", group = "Debug", mode = { "n", "x" } },
-        { "<leader>D", group = "Database" },
-        { "<leader>f", group = "Find / Files" },
-        { "<leader>g", group = "Git / GitHub", mode = { "n", "x" } },
-        { "<leader>gh", group = "Hunks", mode = { "n", "x" } },
-        { "<leader>h", group = "Harpoon" },
-        { "<leader>o", group = "Tasks" },
-        { "<leader>q", group = "Session / Quit" },
-        { "<leader>R", group = "HTTP / REST" },
-        { "<leader>s", group = "Search", mode = { "n", "x" } },
-        { "<leader>t", group = "Test" },
-        { "<leader>u", group = "UI / Toggles" },
-        { "<leader>w", group = "Window" },
-        { "<leader>x", group = "Diagnostics / Lists" },
-        { "<leader>y", group = "Yank", mode = { "n", "x" } },
+        { "<leader>b", group = "Buffer", icon = "󰓩 " },
+        { "<leader>c", group = "Code", icon = " ", mode = { "n", "x" } },
+        { "<leader>d", group = "Debug", icon = " ", mode = { "n", "x" } },
+        { "<leader>D", group = "Database", icon = " " },
+        { "<leader>f", group = "Find / Files", icon = " " },
+        { "<leader>g", group = "Git / GitHub", icon = "󰊢 ", mode = { "n", "x" } },
+        { "<leader>gh", group = "Hunks", icon = " ", mode = { "n", "x" } },
+        { "<leader>h", group = "Harpoon", icon = "󰛢 " },
+        { "<leader>o", group = "Tasks", icon = " " },
+        { "<leader>q", group = "Session / Quit", icon = " " },
+        { "<leader>R", group = "HTTP / REST", icon = "󰖟 " },
+        { "<leader>s", group = "Search", icon = "󰍉 ", mode = { "n", "x" } },
+        { "<leader>t", group = "Test", icon = "󰙨 " },
+        { "<leader>u", group = "UI / Toggles", icon = " " },
+        { "<leader>w", group = "Window / Terminal", icon = " " },
+        { "<leader>x", group = "Diagnostics / Lists", icon = " " },
+        { "<leader>y", group = "Yank", icon = "󰆏 ", mode = { "n", "x" } },
         { "<leader>1", hidden = true },
         { "<leader>2", hidden = true },
         { "<leader>3", hidden = true },
         { "<leader>4", hidden = true },
         { "<leader>5", hidden = true },
+        { "g", group = "Goto", mode = { "n", "x" } },
+        { "gr", group = "LSP", mode = { "n", "x" } },
         { "gs", group = "Surround", mode = { "n", "x" } },
-        { "gr", group = "LSP" },
-        { "[", group = "Prev" },
-        { "]", group = "Next" },
+        { "z", group = "Fold / Cursor", mode = { "n", "x" } },
+        { "[", group = "Prev", mode = { "n", "x", "o" } },
+        { "]", group = "Next", mode = { "n", "x", "o" } },
+      },
+    },
+  },
+
+  {
+    "smart-splits-nvim/smart-splits.nvim",
+    lazy = false,
+    dependencies = {
+      {
+        "smart-splits-nvim/backend-kitty",
+        main = "smart-splits-backend-kitty",
+        cond = vim.env.KITTY_WINDOW_ID ~= nil,
+        opts = {},
+      },
+    },
+    opts = function()
+      return {
+        mux = vim.env.KITTY_WINDOW_ID and { backend = "smart-splits-backend-kitty" } or nil,
+      }
+    end,
+    keys = {
+      {
+        "<C-h>",
+        function()
+          require("smart-splits").move_cursor_left()
+        end,
+        mode = { "n", "t" },
+        desc = "Go to left window",
+      },
+      {
+        "<C-j>",
+        function()
+          require("smart-splits").move_cursor_down()
+        end,
+        mode = { "n", "t" },
+        desc = "Go to lower window",
+      },
+      {
+        "<C-k>",
+        function()
+          require("smart-splits").move_cursor_up()
+        end,
+        mode = { "n", "t" },
+        desc = "Go to upper window",
+      },
+      {
+        "<C-l>",
+        function()
+          require("smart-splits").move_cursor_right()
+        end,
+        mode = { "n", "t" },
+        desc = "Go to right window",
+      },
+      {
+        "<C-Left>",
+        function()
+          require("smart-splits").resize_left()
+        end,
+        desc = "Resize window left",
+      },
+      {
+        "<C-Down>",
+        function()
+          require("smart-splits").resize_down()
+        end,
+        desc = "Resize window down",
+      },
+      {
+        "<C-Up>",
+        function()
+          require("smart-splits").resize_up()
+        end,
+        desc = "Resize window up",
+      },
+      {
+        "<C-Right>",
+        function()
+          require("smart-splits").resize_right()
+        end,
+        desc = "Resize window right",
       },
     },
   },

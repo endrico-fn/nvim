@@ -131,6 +131,7 @@ return {
           files = { hidden = true },
           grep = { hidden = true },
           explorer = {
+            hidden = true,
             actions = {
               explorer_gitbrowse = function(picker, item)
                 require("utils.editor").explorer_gitbrowse(picker, item)
@@ -465,6 +466,13 @@ return {
         desc = "Split terminal (bottom)",
       },
       {
+        "<leader>wV",
+        function()
+          Snacks.terminal(nil, { win = { position = "right", width = 0.4 } })
+        end,
+        desc = "Split terminal (right)",
+      },
+      {
         "<leader>wm",
         function()
           Snacks.zen.zoom()
@@ -528,35 +536,35 @@ return {
         function()
           Snacks.picker.gh_issue()
         end,
-        desc = "Issues (open)",
+        desc = "GitHub issues (open)",
       },
       {
         "<leader>gI",
         function()
           Snacks.picker.gh_issue({ state = "all" })
         end,
-        desc = "Issues (all)",
+        desc = "GitHub issues (all)",
       },
       {
         "<leader>gp",
         function()
           Snacks.picker.gh_pr()
         end,
-        desc = "PRs (open)",
+        desc = "GitHub PRs (open)",
       },
       {
         "<leader>gP",
         function()
           Snacks.picker.gh_pr({ state = "all" })
         end,
-        desc = "PRs (all)",
+        desc = "GitHub PRs (all)",
       },
       {
         "<leader>ga",
         function()
           Snacks.picker.gh_actions()
         end,
-        desc = "PR actions",
+        desc = "GitHub PR actions",
       },
       {
         "<leader>gD",
@@ -570,21 +578,21 @@ return {
             })
           end
         end,
-        desc = "PR diff (current branch)",
+        desc = "GitHub PR diff (current branch)",
       },
       {
         "<leader>gN",
         function()
           Snacks.terminal("gh pr create")
         end,
-        desc = "Create PR (gh)",
+        desc = "GitHub create PR",
       },
       {
         "<leader>gC",
         function()
           Snacks.terminal("gh run list")
         end,
-        desc = "CI runs (gh)",
+        desc = "GitHub CI runs",
       },
     },
     init = function()
@@ -593,11 +601,11 @@ return {
         callback = function()
           Snacks.toggle.option("wrap", { name = "wrap" }):map("<leader>uw")
           Snacks.toggle.option("spell", { name = "spelling" }):map("<leader>us")
-          Snacks.toggle.line_number():map("<leader>ul")
+          Snacks.toggle.line_number({ name = "line numbers" }):map("<leader>ul")
           Snacks.toggle.option("relativenumber", { name = "relative number" }):map("<leader>uL")
-          Snacks.toggle.diagnostics():map("<leader>ud")
-          Snacks.toggle.inlay_hints():map("<leader>uh")
-          Snacks.toggle.dim():map("<leader>um")
+          Snacks.toggle.diagnostics({ name = "diagnostics" }):map("<leader>ud")
+          Snacks.toggle.inlay_hints({ name = "inlay hints" }):map("<leader>uh")
+          Snacks.toggle.dim({ name = "dimming" }):map("<leader>um")
         end,
       })
     end,
