@@ -53,7 +53,7 @@ return {
         end, "Reset hunk")
         map("n", "<leader>ghS", gs.stage_buffer, "Stage buffer")
         map("n", "<leader>ghR", gs.reset_buffer, "Reset buffer")
-        map("n", "<leader>ghu", gs.stage_hunk, "Unstage hunk (toggle)")
+        map("n", "<leader>ghu", gs.reset_buffer_index, "Unstage buffer")
         map("n", "<leader>ghp", gs.preview_hunk_inline, "Preview hunk inline")
         map("n", "<leader>ghb", function()
           gs.blame_line({ full = true })
@@ -71,6 +71,7 @@ return {
     keys = {
       { "<leader>gd", "<cmd>CodeDiff<cr>", desc = "Diff workspace (CodeDiff)" },
       { "<leader>gH", "<cmd>CodeDiff history %<cr>", desc = "File history (CodeDiff)" },
+      { "<leader>gm", "<cmd>CodeDiff merge %<cr>", desc = "Merge conflicts (CodeDiff)" },
     },
   },
 }

@@ -168,7 +168,20 @@ vim.api.nvim_create_autocmd("LspAttach", {
       map({ "n", "x" }, "<leader>ca", vim.lsp.buf.code_action, "Code action")
     end
     map("n", "gK", vim.lsp.buf.signature_help, "Signature help")
-    map("n", "<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+
+    local has_lazy_cfg, lazy_cfg = pcall(require, "lazy.core.config")
+    local has_inc_rename = has_lazy_cfg and lazy_cfg.plugins["inc-rename.nvim"] ~= nil
+    if has_inc_rename then
+      vim.keymap.set("n", "<leader>cr", function()
+        return ":IncRename " .. vim.fn.expand("<cword>")
+      end, { buffer = bufnr, expr = true, desc = "Rename symbol (live)" })
+    else
+      map("n", "<leader>cr", vim.lsp.buf.rename, "Rename symbol")
+    end
+
+    if client.name == "clangd" then
+      map("n", "<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>", "Switch header/source")
+    end
 
     -- Enable inlay hints automatically when supported
     if client:supports_method("textDocument/inlayHint") then

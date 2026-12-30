@@ -171,6 +171,16 @@ return {
       }
       dap.configurations.c = c_configs
       dap.configurations.cpp = c_configs
+      dap.configurations.rust = dap.configurations.rust or {}
+      table.insert(dap.configurations.rust, {
+        name = "Attach to process (TUI/CLI)",
+        type = "codelldb",
+        request = "attach",
+        pid = function()
+          return require("dap.utils").pick_process()
+        end,
+        cwd = "${workspaceFolder}",
+      })
     end,
   },
 

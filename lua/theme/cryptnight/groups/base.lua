@@ -13,6 +13,7 @@ function M.get(c, opts)
         NormalFloat = { fg = c.fg_float, bg = c.bg_float },
         ColorColumn = { fg = c.none, bg = c.cursor_dark_dark },
         Cursor = { fg = "#000000", bg = c.fg, bold = true },
+        MCursor = { fg = c.bg, bg = c.blue, bold = true },
         lCursor = { fg = c.cursor_dark, bg = c.cursor_light },
         CursorIM = { fg = c.cursor_dark, bg = c.cursor_light },
         CursorLine = { bg = c.cursor_dark_dark },

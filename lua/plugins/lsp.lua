@@ -6,6 +6,12 @@ return {
   },
 
   {
+    "smjonas/inc-rename.nvim",
+    cmd = "IncRename",
+    opts = {},
+  },
+
+  {
     "mason-org/mason.nvim",
     cmd = "Mason",
     build = ":MasonUpdate",
@@ -124,6 +130,16 @@ return {
       vim.lsp.config("*", {
         capabilities = capabilities,
       })
+
+      -- Register ~/.config/nvim/lsp/*.lua via vim.lsp.config() so user overrides
+      -- always take highest precedence over plugin rtp lsp/*.lua definitions.
+      for _, file in ipairs(vim.fn.glob(vim.fn.stdpath("config") .. "/lsp/*.lua", false, true)) do
+        local name = vim.fn.fnamemodify(file, ":t:r")
+        local cfg = dofile(file)
+        if type(cfg) == "table" then
+          vim.lsp.config(name, cfg)
+        end
+      end
     end,
   },
 }

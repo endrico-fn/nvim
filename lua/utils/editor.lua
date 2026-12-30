@@ -78,4 +78,98 @@ function M.delete_hidden_buffers()
   vim.notify(msg, vim.log.levels.INFO)
 end
 
+--- Jump to an existing window/tab showing the selected buffer, or open it here.
+---@param picker snacks.Picker
+---@param item snacks.picker.Item|nil
+function M.smart_buffer_jump(picker, item)
+  picker:close()
+  if not item then
+    return
+  end
+  vim.schedule(function()
+    for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
+      for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
+        if vim.api.nvim_win_get_buf(win) == item.buf then
+          vim.api.nvim_set_current_tabpage(tab)
+          vim.api.nvim_set_current_win(win)
+          return
+        end
+      end
+    end
+    vim.api.nvim_set_current_buf(item.buf)
+  end)
+end
+
+--- Toggle Snacks explorer in either "float" (default + preview) or "sidebar" mode.
+---@param mode "float"|"sidebar"
+function M.toggle_explorer(mode)
+  local want_float = mode == "float"
+  local existing = Snacks.picker.get({ source = "explorer" })
+  local was_same = false
+  for _, p in ipairs(existing) do
+    local is_float = p.opts and p.opts.auto_close == true
+    if is_float == want_float then
+      was_same = true
+    end
+    p:close()
+  end
+  if not was_same then
+    if want_float then
+      Snacks.explorer({
+        auto_close = true,
+        jump = { close = true },
+        layout = {
+          preset = "default",
+          preview = true,
+        },
+      })
+    else
+      Snacks.explorer({
+        auto_close = false,
+        jump = { close = false },
+        layout = {
+          preset = "sidebar",
+          preview = false,
+        },
+      })
+    end
+  end
+end
+
+--- Open the highlighted explorer item on its Git remote in the default browser.
+---@param _ snacks.Picker
+---@param item snacks.picker.Item|nil
+function M.explorer_gitbrowse(_, item)
+  if not item or not item.file then
+    return
+  end
+  local path = vim.fs.normalize(item.file)
+  local is_dir = (vim.uv.fs_stat(path) or {}).type == "directory"
+  local cwd = is_dir and path or vim.fn.fnamemodify(path, ":h")
+  local root = Snacks.git.get_root(cwd)
+  if not root then
+    Snacks.notify.warn("Not inside a Git repository", { title = "Git Browse" })
+    return
+  end
+  local rel = path:sub(#root + 2)
+  local branch = vim.trim(vim.fn.system({ "git", "-C", root, "rev-parse", "--abbrev-ref", "HEAD" }))
+  local remote_raw = vim.trim(vim.fn.system({ "git", "-C", root, "remote", "get-url", "origin" }))
+  if vim.v.shell_error ~= 0 or remote_raw == "" then
+    local remotes = vim.split(vim.trim(vim.fn.system({ "git", "-C", root, "remote" })), "\n", { trimempty = true })
+    if remotes[1] then
+      remote_raw = vim.trim(vim.fn.system({ "git", "-C", root, "remote", "get-url", remotes[1] }))
+    end
+  end
+  if remote_raw == "" then
+    Snacks.notify.error("No git remote found", { title = "Git Browse" })
+    return
+  end
+  local repo = Snacks.gitbrowse.get_repo(remote_raw)
+  local url = rel == "" and (repo .. "/tree/" .. branch)
+    or is_dir and (repo .. "/tree/" .. branch .. "/" .. rel)
+    or (repo .. "/blob/" .. branch .. "/" .. rel)
+  Snacks.notify(("Opening %s"):format(url), { title = "Git Browse" })
+  vim.ui.open(url)
+end
+
 return M

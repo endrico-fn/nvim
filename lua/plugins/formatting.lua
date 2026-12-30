@@ -1,4 +1,5 @@
-local web_formatters = { "biome", "oxfmt", "prettierd", "prettier", stop_after_first = true }
+local biome_formatters = { "biome-check", "oxfmt", "prettierd", "prettier", stop_after_first = true }
+local prettier_formatters = { "prettierd", "prettier", stop_after_first = true }
 
 return {
   {
@@ -34,19 +35,21 @@ return {
           go = { "goimports", "gofumpt" },
           rust = { "rustfmt", lsp_format = "fallback" },
           python = { "ruff_organize_imports", "ruff_format" },
-          javascript = web_formatters,
-          javascriptreact = web_formatters,
-          typescript = web_formatters,
-          typescriptreact = web_formatters,
-          svelte = web_formatters,
-          astro = web_formatters,
-          html = web_formatters,
-          css = web_formatters,
-          scss = web_formatters,
-          json = web_formatters,
-          jsonc = web_formatters,
-          yaml = web_formatters,
-          markdown = web_formatters,
+          javascript = biome_formatters,
+          javascriptreact = biome_formatters,
+          typescript = biome_formatters,
+          typescriptreact = biome_formatters,
+          svelte = prettier_formatters,
+          astro = prettier_formatters,
+          html = prettier_formatters,
+          css = biome_formatters,
+          scss = prettier_formatters,
+          json = biome_formatters,
+          jsonc = biome_formatters,
+          yaml = biome_formatters,
+          markdown = prettier_formatters,
+          graphql = biome_formatters,
+          sql = { "sqlfluff" },
           sh = { "shfmt" },
           bash = { "shfmt" },
           zsh = { "shfmt" },
@@ -63,10 +66,13 @@ return {
           if bufname:match("/node_modules/") or bufname:match("/target/") then
             return
           end
-          return { timeout_ms = 3000, lsp_format = "fallback" }
+          return { timeout_ms = 3000 }
         end,
         formatters = {
-          biome = {
+          ["biome-check"] = {
+            require_cwd = true,
+          },
+          sqlfluff = {
             require_cwd = true,
           },
           oxfmt = {

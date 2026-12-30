@@ -51,7 +51,7 @@ return {
 
   {
     "nvim-mini/mini.ai",
-    event = "VeryLazy",
+    event = { "BufReadPost", "BufNewFile" },
     dependencies = { "nvim-treesitter/nvim-treesitter-textobjects" },
     opts = function()
       local ai = require("mini.ai")

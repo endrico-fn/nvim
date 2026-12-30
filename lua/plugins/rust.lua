@@ -42,6 +42,15 @@ return {
               map("n", "<leader>ce", function()
                 vim.cmd.RustLsp("explainError")
               end, "Rust explain error")
+              map("n", "<leader>cD", function()
+                vim.cmd.RustLsp({ "renderDiagnostic", "current" })
+              end, "Rust render diagnostic")
+              map("n", "<leader>ck", function()
+                vim.cmd.RustLsp("relatedDiagnostics")
+              end, "Rust related diagnostics")
+              map("n", "<leader>cM", function()
+                vim.cmd.RustLsp("parentModule")
+              end, "Rust parent module")
               map("n", "<leader>cx", function()
                 vim.cmd.RustLsp("expandMacro")
               end, "Rust expand macro")
@@ -63,9 +72,13 @@ return {
                 cargo = {
                   allFeatures = true,
                   loadOutDirsFromCheck = true,
+                  targetDir = true,
                   buildScripts = {
                     enable = true,
                   },
+                },
+                inlayHints = {
+                  maxLength = 25,
                 },
                 checkOnSave = true,
                 check = {

@@ -40,10 +40,7 @@ return {
         },
       },
       dim = { enabled = true },
-      explorer = {
-        enabled = true,
-        replace_netrw = true,
-      },
+      explorer = { enabled = true },
       gh = { enabled = true },
       gitbrowse = { enabled = true },
       indent = {
@@ -55,7 +52,6 @@ return {
       lazygit = { enabled = true },
       notifier = {
         enabled = true,
-        timeout = 3000,
         style = "compact",
       },
       picker = {
@@ -136,44 +132,9 @@ return {
           files = { hidden = true },
           grep = { hidden = true },
           explorer = {
-            auto_close = false,
-            layout = {
-              preset = "sidebar",
-              preview = false,
-            },
             actions = {
-              explorer_gitbrowse = function(_, item)
-                if not item or not item.file then
-                  return
-                end
-                local path = vim.fs.normalize(item.file)
-                local is_dir = (vim.uv.fs_stat(path) or {}).type == "directory"
-                local cwd = is_dir and path or vim.fn.fnamemodify(path, ":h")
-                local root = Snacks.git.get_root(cwd)
-                if not root then
-                  Snacks.notify.warn("Not inside a Git repository", { title = "Git Browse" })
-                  return
-                end
-                local rel = path:sub(#root + 2)
-                local branch = vim.trim(vim.fn.system({ "git", "-C", root, "rev-parse", "--abbrev-ref", "HEAD" }))
-                local remote_raw = vim.trim(vim.fn.system({ "git", "-C", root, "remote", "get-url", "origin" }))
-                if vim.v.shell_error ~= 0 or remote_raw == "" then
-                  local remotes =
-                    vim.split(vim.trim(vim.fn.system({ "git", "-C", root, "remote" })), "\n", { trimempty = true })
-                  if remotes[1] then
-                    remote_raw = vim.trim(vim.fn.system({ "git", "-C", root, "remote", "get-url", remotes[1] }))
-                  end
-                end
-                if remote_raw == "" then
-                  Snacks.notify.error("No git remote found", { title = "Git Browse" })
-                  return
-                end
-                local repo = Snacks.gitbrowse.get_repo(remote_raw)
-                local url = rel == "" and (repo .. "/tree/" .. branch)
-                  or is_dir and (repo .. "/tree/" .. branch .. "/" .. rel)
-                  or (repo .. "/blob/" .. branch .. "/" .. rel)
-                Snacks.notify(("Opening %s"):format(url), { title = "Git Browse" })
-                vim.ui.open(url)
+              explorer_gitbrowse = function(picker, item)
+                require("utils.editor").explorer_gitbrowse(picker, item)
               end,
             },
             win = {
@@ -223,24 +184,7 @@ return {
         "<leader>,",
         function()
           Snacks.picker.buffers({
-            confirm = function(picker, item)
-              picker:close()
-              if not item then
-                return
-              end
-              vim.schedule(function()
-                for _, tab in ipairs(vim.api.nvim_list_tabpages()) do
-                  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(tab)) do
-                    if vim.api.nvim_win_get_buf(win) == item.buf then
-                      vim.api.nvim_set_current_tabpage(tab)
-                      vim.api.nvim_set_current_win(win)
-                      return
-                    end
-                  end
-                end
-                vim.api.nvim_set_current_buf(item.buf)
-              end)
-            end,
+            confirm = require("utils.editor").smart_buffer_jump,
           })
         end,
         desc = "Buffers (smart jump)",
@@ -255,48 +199,14 @@ return {
       {
         "<leader>e",
         function()
-          local existing = Snacks.picker.get({ source = "explorer" })
-          local was_float = false
-          for _, p in ipairs(existing) do
-            if p.opts and p.opts.auto_close then
-              was_float = true
-            end
-            p:close()
-          end
-          if not was_float then
-            Snacks.explorer({
-              auto_close = true,
-              jump = { close = true },
-              layout = {
-                preset = "default",
-                preview = true,
-              },
-            })
-          end
+          require("utils.editor").toggle_explorer("float")
         end,
         desc = "File explorer (float)",
       },
       {
         "<leader>E",
         function()
-          local existing = Snacks.picker.get({ source = "explorer" })
-          local was_sidebar = false
-          for _, p in ipairs(existing) do
-            if not (p.opts and p.opts.auto_close) then
-              was_sidebar = true
-            end
-            p:close()
-          end
-          if not was_sidebar then
-            Snacks.explorer({
-              auto_close = false,
-              jump = { close = false },
-              layout = {
-                preset = "sidebar",
-                preview = false,
-              },
-            })
-          end
+          require("utils.editor").toggle_explorer("sidebar")
         end,
         desc = "File explorer (sidebar)",
       },
@@ -524,7 +434,7 @@ return {
         desc = "Toggle zen mode",
       },
 
-      -- Terminal
+      -- Terminal & Windows
       {
         "<C-/>",
         function()
@@ -544,9 +454,16 @@ return {
       {
         "<leader>wt",
         function()
-          Snacks.terminal()
+          Snacks.terminal(nil, { win = { position = "float" } })
         end,
         desc = "Floating terminal",
+      },
+      {
+        "<leader>wT",
+        function()
+          Snacks.terminal(nil, { win = { position = "bottom", height = 0.3 } })
+        end,
+        desc = "Split terminal (bottom)",
       },
       {
         "<leader>wm",
@@ -697,219 +614,5 @@ return {
         return package.loaded["nvim-web-devicons"]
       end
     end,
-  },
-
-  {
-    "nvim-lualine/lualine.nvim",
-    event = "VeryLazy",
-    opts = function()
-      local ok, colors_mod = pcall(require, "theme.cryptnight.colors")
-      local c = ok and colors_mod.get_colors({ style = "neutral" }) or nil
-
-      local lualine_ok, lualine_theme = pcall(require, "theme.cryptnight.lualine")
-      local theme = lualine_ok and lualine_theme.get("neutral") or "auto"
-
-      local function lsp_clients()
-        local clients = vim.lsp.get_clients({ bufnr = 0 })
-        if #clients == 0 then
-          return ""
-        end
-        local names = {}
-        for _, client in ipairs(clients) do
-          table.insert(names, client.name)
-        end
-        return " " .. table.concat(names, ",")
-      end
-
-      local function macro_recording()
-        local reg = vim.fn.reg_recording()
-        if reg == "" then
-          return ""
-        end
-        return "󰑋 @" .. reg
-      end
-
-      local function dap_status()
-        local dap_ok, dap = pcall(require, "dap")
-        if not dap_ok then
-          return ""
-        end
-        local status = dap.status()
-        return status ~= "" and (" " .. status) or ""
-      end
-
-      local function format_disabled()
-        if vim.g.disable_autoformat or vim.b.disable_autoformat then
-          return "󰉥 fmt:off"
-        end
-        return ""
-      end
-
-      local function indent_indicator()
-        local sw = vim.bo.shiftwidth == 0 and vim.bo.tabstop or vim.bo.shiftwidth
-        return vim.bo.expandtab and (sw .. "sp") or (sw .. "tab")
-      end
-
-      local function buffer_count()
-        local count = #vim.fn.getbufinfo({ buflisted = 1 })
-        return count > 1 and ("󰓩 " .. count) or ""
-      end
-
-      return {
-        options = {
-          theme = theme,
-          globalstatus = true,
-          component_separators = "",
-          section_separators = "",
-          disabled_filetypes = {
-            statusline = { "snacks_dashboard" },
-          },
-          refresh = {
-            events = {
-              "WinEnter",
-              "BufEnter",
-              "BufWritePost",
-              "SessionLoadPost",
-              "FileChangedShellPost",
-              "VimResized",
-              "Filetype",
-              "CursorMoved",
-              "CursorMovedI",
-              "ModeChanged",
-              "RecordingEnter",
-              "RecordingLeave",
-            },
-          },
-        },
-        sections = {
-          lualine_a = {
-            {
-              "mode",
-              fmt = function(s)
-                return "▎ " .. s
-              end,
-              padding = { left = 0, right = 1 },
-            },
-          },
-          lualine_b = {
-            {
-              "branch",
-              icon = "",
-              color = c and { fg = c.fg_dark } or nil,
-            },
-            {
-              "diff",
-              colored = true,
-              symbols = { added = "+", modified = "~", removed = "-" },
-            },
-          },
-          lualine_c = {
-            { "filetype", icon_only = true, padding = { left = 1, right = 0 } },
-            {
-              "filename",
-              path = 1,
-              symbols = { modified = " ●", readonly = " 󰌾", unnamed = "[No Name]" },
-              color = c and { fg = c.fg } or nil,
-            },
-          },
-          lualine_x = {
-            { "searchcount", color = c and { fg = c.yellow } or nil },
-            { macro_recording, color = c and { fg = c.red, gui = "bold" } or "DiagnosticError" },
-            { dap_status, color = c and { fg = c.orange } or "Debug" },
-            { format_disabled, color = c and { fg = c.yellow } or "DiagnosticWarn" },
-            {
-              "diagnostics",
-              symbols = { error = " ", warn = " ", info = " ", hint = " " },
-            },
-            { lsp_clients, color = c and { fg = c.comment } or nil },
-            { indent_indicator, color = c and { fg = c.comment } or nil },
-            { buffer_count, color = c and { fg = c.comment } or nil },
-          },
-          lualine_y = {
-            { "progress", color = c and { fg = c.comment } or nil },
-          },
-          lualine_z = {
-            {
-              "location",
-              color = c and { fg = c.fg_dark } or nil,
-              padding = { left = 0, right = 1 },
-            },
-          },
-        },
-      }
-    end,
-  },
-
-  {
-    "Bekaboo/dropbar.nvim",
-    event = { "BufReadPost", "BufNewFile" },
-    keys = {
-      {
-        "<leader>wb",
-        function()
-          require("dropbar.api").pick()
-        end,
-        desc = "Pick breadcrumb",
-      },
-    },
-    opts = function()
-      local default_enable = require("dropbar.configs").opts.bar.enable
-      return {
-        bar = {
-          enable = function(buf, win, info)
-            if vim.bo[buf].buftype == "terminal" then
-              return false
-            end
-            return default_enable(buf, win, info)
-          end,
-        },
-      }
-    end,
-  },
-
-  {
-    "catgoose/nvim-colorizer.lua",
-    event = { "BufReadPost", "BufNewFile" },
-    opts = {
-      filetypes = { "*" },
-      options = {
-        parsers = {
-          css = true,
-          css_fn = true,
-          names = { enable = false },
-          hex = { rrggbbaa = true },
-          css_var = {
-            enable = true,
-            parsers = { css = true },
-          },
-          tailwind = {
-            enable = true,
-            lsp = {
-              enable = false,
-              disable_document_color = false,
-            },
-          },
-        },
-        display = {
-          mode = "background",
-          disable_document_color = false,
-        },
-      },
-    },
-  },
-
-  {
-    "uga-rosa/ccc.nvim",
-    cmd = { "CccPick", "CccConvert" },
-    keys = {
-      { "<leader>cP", "<cmd>CccPick<cr>", desc = "Color picker" },
-      { "<leader>cT", "<cmd>CccConvert<cr>", desc = "Convert color format" },
-    },
-    opts = {
-      alpha_show = "auto",
-      win_opts = {
-        border = "single",
-      },
-    },
   },
 }

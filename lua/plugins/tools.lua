@@ -18,6 +18,7 @@ return {
       templates = {
         "builtin",
         "user.tauri_dev",
+        "user.cargo_test",
         "user.go_test",
         "user.pytest",
         "user.pnpm_dev",
