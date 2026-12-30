@@ -8,6 +8,7 @@ return {
 
       local lualine_ok, lualine_theme = pcall(require, "theme.cryptnight.lualine")
       local theme = lualine_ok and lualine_theme.get("neutral") or "auto"
+      local lazy_ok, lazy_status = pcall(require, "lazy.status")
 
       local function lsp_clients()
         local clients = vim.lsp.get_clients({ bufnr = 0 })
@@ -117,6 +118,13 @@ return {
             { macro_recording, color = c and { fg = c.red, gui = "bold" } or "DiagnosticError" },
             { dap_status, color = c and { fg = c.orange } or "Debug" },
             { format_disabled, color = c and { fg = c.yellow } or "DiagnosticWarn" },
+            {
+              lazy_ok and lazy_status.updates or "",
+              cond = lazy_ok and lazy_status.has_updates or function()
+                return false
+              end,
+              color = c and { fg = c.orange } or "Special",
+            },
             {
               "diagnostics",
               symbols = { error = " ", warn = " ", info = " ", hint = " " },
