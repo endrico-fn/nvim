@@ -15,7 +15,6 @@ return {
         "-.vscode-test",
         "-node_modules",
       },
-      semanticTokens = true,
       codelenses = {
         gc_details = false,
         generate = true,

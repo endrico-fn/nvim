@@ -88,9 +88,6 @@ return {
 
       require("neotest").setup({
         adapters = adapters,
-        floating = {
-          border = "single",
-        },
         output = {
           open_on_run = false,
         },

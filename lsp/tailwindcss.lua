@@ -12,8 +12,6 @@ return {
   },
   settings = {
     tailwindCSS = {
-      validate = true,
-      classAttributes = { "class", "className", "class:list", "classList", "ngClass" },
       experimental = {
         classRegex = {
           { "cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]" },

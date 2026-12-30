@@ -43,9 +43,7 @@ return {
     basedpyright = {
       disableOrganizeImports = true,
       analysis = {
-        autoSearchPaths = true,
         useLibraryCodeForTypes = true,
-        diagnosticMode = "openFilesOnly",
         typeCheckingMode = "standard",
         inlayHints = {
           variableTypes = true,

@@ -19,9 +19,6 @@ return {
               position = "right",
             },
           },
-          windows = {
-            size = 0.25,
-          },
         },
       },
     },

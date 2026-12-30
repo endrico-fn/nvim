@@ -56,7 +56,6 @@ return {
       },
       picker = {
         enabled = true,
-        ui_select = true,
         prompt = "   ",
         layouts = {
           default = {

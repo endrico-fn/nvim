@@ -16,7 +16,6 @@ return {
         enable = false,
         url = "",
       },
-      format = { enable = true },
       validate = true,
       keyOrdering = false,
     },
