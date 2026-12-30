@@ -41,9 +41,10 @@ map("x", "<leader>yc", function()
   require("utils.editor").copy_as_codeblock()
 end, { desc = "Selection as Markdown codeblock" })
 
--- Better indenting (Visual-only so Select/snippet mode is untouched)
+-- Better indenting & visual paste (Visual-only so Select/snippet mode is untouched)
 map("x", "<", "<gv", { desc = "Indent left" })
 map("x", ">", ">gv", { desc = "Indent right" })
+map("x", "p", "P", { desc = "Paste without overwriting register" })
 
 -- Move lines up/down (Visual-only so Select/snippet mode is untouched)
 map("n", "<A-j>", "<cmd>execute 'move .+' . v:count1<cr>==", { desc = "Move line down" })

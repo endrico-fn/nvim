@@ -13,6 +13,9 @@ opt.splitright = true
 opt.splitkeep = "screen"
 opt.scrolloff = 8
 opt.sidescrolloff = 8
+opt.smoothscroll = true
+opt.jumpoptions = "stack,view"
+opt.diffopt:append("algorithm:histogram")
 opt.mouse = "a"
 opt.confirm = true
 opt.fillchars = {

@@ -21,12 +21,19 @@ vim.api.nvim_create_autocmd("VimResized", {
 })
 
 -- Reload buffers changed externally when regaining focus or leaving terminal
+local checktime_group = augroup("checktime")
 vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
-  group = augroup("checktime"),
+  group = checktime_group,
   callback = function()
     if vim.bo.buftype ~= "nofile" then
       vim.cmd.checktime()
     end
+  end,
+})
+vim.api.nvim_create_autocmd("FileChangedShellPost", {
+  group = checktime_group,
+  callback = function()
+    vim.notify("File changed on disk. Buffer reloaded.", vim.log.levels.INFO, { title = "Reload" })
   end,
 })
 
