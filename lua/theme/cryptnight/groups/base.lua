@@ -112,6 +112,7 @@ function M.get(c, opts)
         Debug = { fg = c.fg },
         Underlined = { underline = true },
         Conceal = { fg = c.comment },
+        Dimmed = { fg = c.comment },
         Ignore = { fg = c.fg },
         Error = { fg = c.error, undercurl = true, sp = c.error },
         Todo = { fg = c.yellow_orange, bg = c.bg, bold = true },

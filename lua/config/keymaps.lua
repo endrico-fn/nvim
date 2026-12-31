@@ -18,6 +18,11 @@ map("n", "<leader>wd", "<C-W>c", { desc = "Close window" })
 map("n", "<leader>ws", "<C-W>s", { desc = "Split horizontal" })
 map("n", "<leader>wv", "<C-W>v", { desc = "Split vertical" })
 map("n", "<leader>w=", "<C-W>=", { desc = "Equalize windows" })
+map("n", "<leader>wp", function()
+  vim.wo.winpinned = not vim.wo.winpinned
+  vim.notify(vim.wo.winpinned and "Window pinned" or "Window unpinned", vim.log.levels.INFO, { title = "Window" })
+end, { desc = "Toggle pin window" })
+map("n", "<leader>wr", "<cmd>BcdRoot<cr>", { desc = "Buffer cwd to package root" })
 
 -- Buffer navigation & cleanup ([b/]b and [q/]q are native since Neovim 0.11)
 map("n", "<S-h>", "<cmd>bprevious<cr>", { desc = "Prev buffer" })
@@ -77,7 +82,7 @@ map("n", "<leader>uD", function()
   local cur = vim.diagnostic.config().virtual_lines
   local enable = not cur
   vim.diagnostic.config({
-    virtual_lines = enable and { current_line = true } or false,
+    virtual_lines = enable and { current_line = true, overflow = "wrap" } or false,
     virtual_text = enable and false or { spacing = 2, source = "if_many", prefix = "●" },
   })
 end, { desc = "Toggle diagnostic virtual lines" })

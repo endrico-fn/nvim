@@ -135,6 +135,20 @@ vim.api.nvim_create_autocmd("BufWritePre", {
   end,
 })
 
+-- Buffer-local cwd to nearest sub-package root (Neovim 0.13 :bcd, ideal for monorepos)
+vim.api.nvim_create_user_command("BcdRoot", function()
+  local root = vim.fs.root(0, {
+    { "Cargo.toml", "package.json", "pyproject.toml", "go.mod" },
+    { ".git" },
+  })
+  if not root then
+    vim.notify("No package or project root found for current buffer", vim.log.levels.WARN, { title = "BcdRoot" })
+    return
+  end
+  vim.cmd({ cmd = "bcd", args = { root } })
+  vim.notify("Buffer cwd: " .. vim.fn.fnamemodify(root, ":~"), vim.log.levels.INFO, { title = "BcdRoot" })
+end, { desc = "Set buffer-local cwd to nearest package root" })
+
 -- Native LspAttach configuration (Neovim 0.11+ / 0.12+ / 0.13)
 vim.api.nvim_create_autocmd("LspAttach", {
   group = augroup("lsp_attach"),
@@ -205,13 +219,18 @@ vim.api.nvim_create_autocmd("LspAttach", {
       map("n", "<leader>ch", "<cmd>LspClangdSwitchSourceHeader<cr>", "Switch header/source")
     end
 
+    -- Skip expensive live decorations on large/generated buffers (still manually toggleable via <leader>uh)
+    local bufname = vim.api.nvim_buf_get_name(bufnr)
+    local stat = bufname ~= "" and vim.uv.fs_stat(bufname) or nil
+    local is_large = vim.api.nvim_buf_line_count(bufnr) > 5000 or (stat and stat.size > 512 * 1024) or false
+
     -- Enable inlay hints automatically when supported
-    if client:supports_method("textDocument/inlayHint") then
+    if not is_large and client:supports_method("textDocument/inlayHint") then
       vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
     end
 
     -- Enable LSP CodeLens when supported (run with native `grx`)
-    if client:supports_method("textDocument/codeLens") then
+    if not is_large and client:supports_method("textDocument/codeLens") then
       pcall(vim.lsp.codelens.enable, true, { bufnr = bufnr })
     end
 
